@@ -1,0 +1,19 @@
+<section class="board">
+  @for (column of taskService.columns(); track column.status) {
+    <div class="column" [attr.data-status]="column.status">
+      <header class="column-header">
+        <span class="dot" aria-hidden="true"></span>
+        <h2 class="column-title">{{ column.label }}</h2>
+        <span class="count">{{ column.tasks.length }}</span>
+      </header>
+
+      <div class="cards">
+        @for (task of column.tasks; track task.id) {
+          <app-task-card [task]="task" (move)="onMove(task.id, $event)" />
+        } @empty {
+          <p class="empty">Brak zadań</p>
+        }
+      </div>
+    </div>
+  }
+</section>

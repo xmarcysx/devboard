@@ -1,0 +1,31 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "Install",
+      "command": "npm ci",
+      "icon": "configure",
+      "runOnWorktreeCreate": true,
+      "async": false
+    },
+    {
+      "name": "Dev server",
+      "command": "npx ng serve --port 4200",
+      "icon": "play",
+      "previewUrl": "http://localhost:4200",
+      "autoOpenPreview": true,
+      "stopOnSettle": true
+    },
+    {
+      "name": "Testy",
+      "command": "npx ng test --watch=false",
+      "icon": "test"
+    },
+    {
+      "name": "Lint",
+      "command": "npx ng lint",
+      "icon": "lint"
+    }
+  ]
+}

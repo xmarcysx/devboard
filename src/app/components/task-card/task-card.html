@@ -1,0 +1,34 @@
+<article class="card">
+  <h3 class="title">{{ task().title }}</h3>
+  <p class="description">{{ task().description }}</p>
+
+  <div class="tags">
+    @for (tag of task().tags; track tag) {
+      <span class="tag">{{ tag }}</span>
+    }
+  </div>
+
+  <footer class="footer">
+    <time class="date" [attr.datetime]="task().createdAt.toISOString()">
+      {{ task().createdAt | relativeDate }}
+    </time>
+
+    <div class="moves">
+      @if (previousStatus(); as status) {
+        <button type="button" class="move" (click)="move.emit(status)" aria-label="Przenieś w lewo">
+          ←
+        </button>
+      }
+      @if (nextStatus(); as status) {
+        <button
+          type="button"
+          class="move"
+          (click)="move.emit(status)"
+          aria-label="Przenieś w prawo"
+        >
+          →
+        </button>
+      }
+    </div>
+  </footer>
+</article>
