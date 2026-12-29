@@ -22,7 +22,7 @@ describe('TaskFilterService', () => {
   it('filtruje po tytule bez rozróżniania wielkości liter', () => {
     filter.setQuery('LOAD');
 
-    expect(visibleIds()).toEqual([3]);
+    expect(visibleIds()).toEqual([3, 5]);
     expect(filter.visibleCount()).toBe(2);
     expect(filter.totalCount()).toBe(7);
     expect(filter.isActive()).toBe(true);
