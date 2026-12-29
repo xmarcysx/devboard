@@ -1,5 +1,5 @@
 <section class="board">
-  @for (column of taskService.columns(); track column.status) {
+  @for (column of filter.columns(); track column.status) {
     <div class="column" [attr.data-status]="column.status">
       <header class="column-header">
         <span class="dot" aria-hidden="true"></span>
@@ -11,7 +11,7 @@
         @for (task of column.tasks; track task.id) {
           <app-task-card [task]="task" (move)="onMove(task.id, $event)" />
         } @empty {
-          <p class="empty">Brak zadań</p>
+          <p class="empty">{{ filter.isActive() ? 'Brak pasujących zadań' : 'Brak zadań' }}</p>
         }
       </div>
     </div>

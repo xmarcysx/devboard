@@ -1,0 +1,41 @@
+<search class="filter" aria-label="Filtr zadań">
+  <div class="search">
+    <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.5" />
+      <path d="m10.5 10.5 3 3" />
+    </svg>
+    <input
+      #searchInput
+      type="search"
+      class="search-input"
+      placeholder="Szukaj po tytule"
+      aria-label="Szukaj po tytule zadania"
+      autocomplete="off"
+      [value]="filter.query()"
+      (input)="filter.setQuery(searchInput.value)"
+    />
+  </div>
+
+  <div class="chips" role="group" aria-label="Status zadania">
+    @for (option of statusOptions; track option.status) {
+      <button
+        type="button"
+        class="chip"
+        [attr.data-status]="option.status"
+        [attr.aria-pressed]="filter.statuses().has(option.status)"
+        (click)="filter.toggleStatus(option.status)"
+      >
+        <span class="dot" aria-hidden="true"></span>
+        {{ option.label }}
+      </button>
+    }
+  </div>
+
+  @if (filter.isActive()) {
+    <button type="button" class="clear" (click)="onClear()">Wyczyść filtry</button>
+  }
+
+  <p class="summary" role="status">
+    Pokazano {{ filter.visibleCount() }} z {{ filter.totalCount() }} zadań
+  </p>
+</search>
