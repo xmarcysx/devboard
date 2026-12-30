@@ -1,10 +1,14 @@
 # DevBoard
 
-Mała tablica zadań w Angularze 22. Demo projekt do filmu o T3 Code: trzech agentów AI (Claude Code, Codex, Cursor) pracuje na nim równolegle.
+Mała tablica zadań w Angularze 22: standalone components, signals, bez backendu. To projekt z filmu o T3 Code, w którym dwóch agentów AI, Claude Code i Grok Build (dawny Cursor), dostaje to samo zadanie w tym samym momencie.
 
 ## Start
 
+Potrzebujesz Node.js 22.
+
 ```bash
+git clone https://github.com/xmarcysx/devboard.git
+cd devboard
 npm ci
 npx ng serve --port 4200
 ```
@@ -17,50 +21,40 @@ Aplikacja działa pod http://localhost:4200.
 | `npx ng lint` | Lint (angular-eslint) |
 | `npx ng build` | Build produkcyjny |
 
-## Pierwsze uruchomienie repo (jednorazowo)
+## Powtórz pojedynek z filmu
+
+Na `main` jest już filtr zadań, czyli wynik zwycięzcy. Stan sprzed pojedynku to pierwszy commit:
 
 ```bash
-mkdir -p .github/workflows && mv ci.yml .github/workflows/ci.yml
-git init -b main
-git add .
-git commit -m "DevBoard: stan startowy"
-git tag start
+git switch -c pojedynek fc14107
 ```
 
-Potem utwórz repo na GitHubie (może być publiczne, bo link idzie do opisu filmu) i wypchnij:
+Potem otwórz dwa wątki w T3 Code, każdy na osobnym worktree z gałęzi `pojedynek`, i wklej w obu ten sam prompt:
 
-```bash
-git remote add origin git@github.com:<twoj-login>/devboard.git
-git push -u origin main --tags
+```text
+Zrób zadanie z docs/issues/01-filtr-zadan.md: filtr zadań nad tablicą (wyszukiwarka po tytule, chipy statusu, licznik i przycisk „Wyczyść filtry”). Trzymaj się zasad z AGENTS.md, dopisz testy, a na koniec uruchom testy i lint.
 ```
 
-## Reset między podejściami do nagrania
+## Zadania
 
-```bash
-git reset --hard start
-git clean -fd
-```
+| Plik | Zadanie | Stan na `main` |
+| --- | --- | --- |
+| [`01-filtr-zadan.md`](docs/issues/01-filtr-zadan.md) | Filtr zadań nad tablicą | zrobione w [PR #1](https://github.com/xmarcysx/devboard/pull/1) |
+| [`02-dark-mode.md`](docs/issues/02-dark-mode.md) | Dark mode | do zrobienia |
+| [`03-bug-relative-date.md`](docs/issues/03-bug-relative-date.md) | Bug w pipe `relativeDate` na przełomie miesiąca | do zrobienia |
 
-## Zadania do filmu
-
-Treść trzech issues jest w `docs/issues/`. Wklej je na GitHubie jako issues #1, #2 i #3:
-
-1. `01-filtr-zadan.md`: filtr zadań (wyścig trzech agentów)
-2. `02-dark-mode.md`: dark mode (scena z przeglądarką)
-3. `03-bug-relative-date.md`: bug w pipe (plan mode i checkpointy)
-
-## CI
-
-Plik workflow leży na razie w `ci.yml` w katalogu głównym, bo folder `.github` trzeba utworzyć ręcznie. Przenieś go jednorazowo, przed pierwszym commitem:
-
-```bash
-mkdir -p .github/workflows && mv ci.yml .github/workflows/ci.yml
-```
-
-Po przeniesieniu `.github/workflows/ci.yml` odpala na każdym pull requeście i pushu do `main` trzy osobne checki: Lint, Testy i Build. Na PR-ze widać je jako trzy pozycje, co przydaje się w scenie 7 filmu (pilnowanie PR-a przez agenta).
+Dwa ostatnie zostały celowo, możesz je zlecić swojemu agentowi.
 
 ## Pliki dla agentów
 
 - `AGENTS.md`: wspólne zasady dla wszystkich agentów
 - `CLAUDE.md`: odsyła Claude Code do `AGENTS.md`
 - `t3.json`: akcje projektu w T3 Code (Install, Dev server, Testy, Lint)
+
+## CI
+
+Każdy pull request i push do `main` uruchamia trzy osobne checki: Lint, Testy i Build.
+
+---
+
+Projekt nie jest powiązany z T3 Tools.
